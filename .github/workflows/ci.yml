@@ -21,11 +21,12 @@ jobs:
       - run: |
           docker build -t newslens .
           docker run -d -p 8125:8000 newslens
-          curl --retry 10 --retry-connrefused --fail http://localhost:8125/health/ready
+          curl --retry 20 --retry-delay 2 --retry-all-errors --max-time 5 --fail http://localhost:8125/health/ready
           curl --fail --json '{"text":"short input"}' http://localhost:8125/api/v1/predict | grep uncertain
           npm install --prefix /tmp/browser playwright-core@1.66.1
           NODE_PATH=/tmp/browser/node_modules node tests/browser.cjs http://127.0.0.1:8125/
           NODE_PATH=/tmp/browser/node_modules node tests/browser.cjs http://127.0.0.1:8125/?mode=local
+          NODE_PATH=/tmp/browser/node_modules node tests/release.cjs "http://127.0.0.1:8125/?mode=local" http://127.0.0.1:8125/
   publish:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.PUBLISH_PAGES == 'true'
     needs: verify
