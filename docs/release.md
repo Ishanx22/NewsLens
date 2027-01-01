@@ -8,7 +8,7 @@ The local implementation combines a Python training and evaluation CLI, three po
 - [Local benchmark](benchmarks.md) measured 0.075 ms median in-process scoring, 1.531 ms per 20-document batch and 1.663 ms per HTTP prediction. Eight concurrent clients recorded 13.093 ms P95.
 - 33 Python and three Node tests passed. Browser smoke tests covered desktop and mobile viewport sizes, comparison, HTML escaping, the matrix and CSV workflows. Ruff, mypy, Python builds, container builds, readiness and prediction checks passed locally.
 - [Security review](testing.md) found no known issues in the pinned serving dependency audit. The credential scan flagged dataset and model digests and the encoder revision. No credentials were identified. The development-only Pillow advisory remains open.
-- [Repository](https://github.com/Ishanx22/fake-news-detector) is the intended release destination. Local checks do not establish a successful hosted workflow or public deployment.
+- [Repository](https://github.com/Ishanx22/NewsLens) is the intended release destination. Local checks do not establish a successful hosted workflow or public deployment.
 
 ## Scope limits
 

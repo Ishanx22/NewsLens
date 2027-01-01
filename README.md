@@ -1,6 +1,6 @@
 # NewsLens · Explainable News Credibility Analysis
 
-[![CI](https://github.com/Ishanx22/fake-news-detector/actions/workflows/ci.yml/badge.svg)](https://github.com/Ishanx22/fake-news-detector/actions/workflows/ci.yml)
+[![CI](https://github.com/Ishanx22/NewsLens/actions/workflows/ci.yml/badge.svg)](https://github.com/Ishanx22/NewsLens/actions/workflows/ci.yml)
 [Walkthrough](docs/tour.gif) · [Model card](docs/model-card.md) · [API](docs/api.md) · [Benchmarks](docs/benchmarks.md)
 
 Paste a news lead, compare three classifiers and inspect which phrases moved their scores. NewsLens also processes CSV batches and shows where each model failed on a held-out test set.

@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: newslens-ishanx22
+    runtime: docker
+    plan: free
+    healthCheckPath: /health/ready
+    envVars:
+      - key: PORT
+        value: "8000"
