@@ -1,0 +1,4 @@
+*
+!requirements.txt
+!newslens/
+newslens/__pycache__/

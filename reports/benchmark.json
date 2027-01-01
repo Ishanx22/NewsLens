@@ -1,0 +1,49 @@
+{
+  "cpu": "Apple M4",
+  "platform": "macOS-26.3.1-arm64-arm-64bit",
+  "python": "3.12.16",
+  "dependencies": {
+    "fastapi": "0.170.9",
+    "uvicorn": "0.58.0",
+    "httpx": "0.29.0",
+    "numpy": "2.6.0"
+  },
+  "model": "svm",
+  "version": "cac424340aae",
+  "sizes": {
+    "logistic": 1253006,
+    "svm": 1248432,
+    "bayes": 1244225,
+    "bert": 17973783
+  },
+  "load": {
+    "n": 12,
+    "workers": 1,
+    "median_ms": 61.24893750529736,
+    "p95_ms": 65.1233587122988
+  },
+  "single": {
+    "n": 100,
+    "workers": 1,
+    "median_ms": 0.07508404087275267,
+    "p95_ms": 0.08779302006587383
+  },
+  "batch20": {
+    "n": 100,
+    "workers": 1,
+    "median_ms": 1.5308750444091856,
+    "p95_ms": 4.151171143166721
+  },
+  "http": {
+    "n": 100,
+    "workers": 1,
+    "median_ms": 1.6629165038466454,
+    "p95_ms": 3.220364323351532
+  },
+  "concurrent_http": {
+    "n": 200,
+    "workers": 8,
+    "median_ms": 10.590729478280991,
+    "p95_ms": 13.093407975975422
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "disagree": 270,
+  "accepted": 2358,
+  "errors_accepted": 50,
+  "false_positive": {
+    "count": 41,
+    "median_words": 587.0,
+    "examples": [
+      {
+        "row": 9163,
+        "actual": 0,
+        "votes": {
+          "logistic": false,
+          "svm": true,
+          "bayes": false,
+          "bert": true
+        },
+        "terms": [
+          "said",
+          "she",
+          "just",
+          "court"
+        ]
+      },
+      {
+        "row": 324,
+        "actual": 0,
+        "votes": {
+          "logistic": true,
+          "svm": true,
+          "bayes": true,
+          "bert": true
+        },
+        "terms": [
+          "president donald",
+          "on",
+          "on tuesday",
+          "obama"
+        ]
+      },
+      {
+        "row": 8021,
+        "actual": 0,
+        "votes": {
+          "logistic": true,
+          "svm": true,
+          "bayes": true,
+          "bert": true
+        },
+        "terms": [
+          "said",
+          "it",
+          "on",
+          "on monday"
+        ]
+      }
+    ]
+  },
+  "false_negative": {
+    "count": 33,
+    "median_words": 379.0,
+    "examples": [
+      {
+        "row": 33563,
+        "actual": 1,
+        "votes": {
+          "logistic": false,
+          "svm": false,
+          "bayes": false,
+          "bert": false
+        },
+        "terms": [
+          "oil",
+          "just",
+          "trump",
+          "choice"
+        ]
+      },
+      {
+        "row": 34221,
+        "actual": 1,
+        "votes": {
+          "logistic": false,
+          "svm": false,
+          "bayes": true,
+          "bert": true
+        },
+        "terms": [
+          "trade",
+          "market",
+          "told",
+          "clinton"
+        ]
+      },
+      {
+        "row": 30467,
+        "actual": 1,
+        "votes": {
+          "logistic": false,
+          "svm": false,
+          "bayes": false,
+          "bert": false
+        },
+        "terms": [
+          "on",
+          "report",
+          "said",
+          "special counsel"
+        ]
+      }
+    ]
+  },
+  "split_vote": {
+    "count": 68,
+    "median_words": 447.0,
+    "examples": [
+      {
+        "row": 34221,
+        "actual": 1,
+        "votes": {
+          "logistic": false,
+          "svm": false,
+          "bayes": true,
+          "bert": true
+        },
+        "terms": [
+          "trade",
+          "market",
+          "told",
+          "clinton"
+        ]
+      },
+      {
+        "row": 42816,
+        "actual": 1,
+        "votes": {
+          "logistic": true,
+          "svm": true,
+          "bayes": false,
+          "bert": false
+        },
+        "terms": [
+          "the",
+          "refugees",
+          "is",
+          "now"
+        ]
+      },
+      {
+        "row": 8111,
+        "actual": 0,
+        "votes": {
+          "logistic": false,
+          "svm": false,
+          "bayes": true,
+          "bert": true
+        },
+        "terms": [
+          "said",
+          "rival",
+          "on friday",
+          "presidential"
+        ]
+      }
+    ]
+  }
+}

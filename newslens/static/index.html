@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="icon.svg" />
+    <title>NewsLens — News credibility analysis</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="local.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#analyze"
+          ><svg viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="17" cy="17" r="13" />
+            <path d="M27 27L37 37M11 12H23M11 17H23M11 22H18" /></svg
+          >NewsLens</a
+        >
+        <nav>
+          <a href="#analyze">Analyzer</a><a href="#batch">Batch CSV</a
+          ><a href="#performance">Performance</a>
+        </nav>
+        <button id="theme" aria-label="Toggle color theme">◐</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="analyze">
+        <div class="hero">
+          <div>
+            <small>01 &nbsp; / &nbsp; ARTICLE ANALYZER</small>
+            <h1>Read between <em>the lines.</em></h1>
+            <p>
+              Explore how language shapes a model’s prediction. NewsLens
+              compares<br class="desktop" />
+              writing patterns with labeled news. It cannot verify facts.
+            </p>
+          </div>
+          <svg id="globe" viewBox="0 0 350 180" aria-hidden="true"></svg>
+        </div>
+        <div class="grid">
+          <article>
+            <div class="heading">
+              <h2>Article text</h2>
+              <button id="sample">↻ &nbsp; Synthetic sample</button>
+            </div>
+            <textarea
+              maxlength="12000"
+              id="input"
+              aria-label="Article text"
+              placeholder="Paste an English news article here…"
+            ></textarea>
+            <div class="row subtle">
+              <span id="count">0 / 12,000 characters</span
+              ><button id="clear">Clear</button>
+            </div>
+            <div class="row controls">
+              <label
+                >Model
+                <select id="model" aria-label="Model"></select></label
+              ><button class="primary" id="run" disabled>
+                Analyze &nbsp; ↗
+              </button>
+            </div>
+            <label class="check"
+              ><input type="checkbox" id="compare" /> Compare all three
+              models</label
+            >
+          </article>
+          <article class="panel">
+            <div class="heading">
+              <h2>Signal report</h2>
+              <small id="status">STANDBY</small>
+            </div>
+            <div id="report" aria-live="polite"></div>
+          </article>
+        </div>
+        <div class="footnote">
+          ⓘ &nbsp; Analysis uses up to 100 normalized words. Submitted text is
+          never saved by NewsLens.
+        </div>
+      </section>
+      <section id="batch" hidden>
+        <small>02 &nbsp; / &nbsp; BATCH CSV</small>
+        <h1>Analyze a <em>collection.</em></h1>
+        <article>
+          <h2>Choose a UTF-8 CSV</h2>
+          <p>
+            Use one column named <b>text</b> with up to 20 articles, 12,000
+            characters each. Maximum 250 KB. Quote text containing commas or
+            line breaks.
+          </p>
+          <input id="file" type="file" accept=".csv" />
+          <p><button class="primary" id="process">Analyze file ↗</button></p>
+          <div id="output" aria-live="polite"></div>
+        </article>
+      </section>
+      <section id="performance" hidden>
+        <small>03 &nbsp; / &nbsp; PERFORMANCE</small>
+        <h1>Inside the <em>models.</em></h1>
+        <div id="dashboard"></div>
+      </section>
+      <footer>
+        <strong>NewsLens</strong><span id="version">Loading models…</span
+        ><a href="https://github.com/Ishanx22/fake-news-detector">Source ↗</a>
+      </footer>
+    </main>
+  </body>
+</html>

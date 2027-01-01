@@ -1,0 +1,22 @@
+{
+  "The department said on Monday that the moon orbits the earth and that officials would publish a report on the findings at a meeting in the city next week.": {
+    "logistic": 0.007472762592907704,
+    "svm": 0.01786192870910552,
+    "bayes": 0.08148335588380093
+  },
+  "You will never believe what just happened. They really do not want you to know that the moon orbits the earth so share this with everyone right now!": {
+    "logistic": 0.9999773717221826,
+    "svm": 0.9999799382644879,
+    "bayes": 0.997704633461446
+  },
+  "The department said on Monday that the earth orbits the moon and that officials would publish a report on the findings at a meeting in the city next week.": {
+    "logistic": 0.007472762592907704,
+    "svm": 0.01786192870910552,
+    "bayes": 0.08148335588380093
+  },
+  "You will never believe what just happened. They really do not want you to know that the earth orbits the moon so share this with everyone right now!": {
+    "logistic": 0.9999773717221826,
+    "svm": 0.9999799382644879,
+    "bayes": 0.997704633461446
+  }
+}
