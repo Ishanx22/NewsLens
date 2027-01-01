@@ -16,6 +16,9 @@ jobs:
           mypy --ignore-missing-imports --follow-imports=skip newslens
           pytest -q
           node --test tests/frontend.cjs
+          mkdir -p dist
+          node edge/build.mjs dist/worker.mjs
+          node tests/worker.mjs
           newslens evaluate
           uv build
       - run: |

@@ -1,5 +1,12 @@
 # HTTP API
 
+The [public service](https://newslens-ishanx22.sunlitorangutan16384.chatgpt.site/) provides health, readiness, models, predict, explain and batch-predict over HTTPS. It executes the portable scorer server-side. The full route table below describes FastAPI. Metrics, Swagger, OpenAPI and Server-Timing are specific to the Python container. Browser-only GitHub Pages has no HTTP inference endpoints.
+
+```sh
+curl --json '{"articles":[{"text":"Short input"},{"text":"The city council said on Wednesday that it would publish an updated plan after a public meeting on the proposed new bus routes."}]}' https://newslens-ishanx22.sunlitorangutan16384.chatgpt.site/api/v1/batch-predict
+```
+
+
 Run the service as described in the [README](../README.md). Interactive routes are at [/docs](http://localhost:8000/docs) and the contract is at [/openapi.json](http://localhost:8000/openapi.json).
 
 | Method and path | Behavior |

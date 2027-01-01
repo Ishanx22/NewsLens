@@ -1,6 +1,23 @@
 # NewsLens 1.0 verification report
 
-The local implementation combines a Python training and evaluation CLI, three portable calibrated classifiers, a research-only transformer, a FastAPI service and a responsive dashboard. The browser can also run entirely against static model files. The [architecture](architecture.md) and [deployment guide](deployment.md) cover both modes.
+[Live application](https://newslens-ishanx22.sunlitorangutan16384.chatgpt.site/) · [GitHub](https://github.com/Ishanx22/NewsLens) · [Browser-only demo](https://ishanx22.github.io/NewsLens/) · [Hosted CI](https://github.com/Ishanx22/NewsLens/actions/workflows/ci.yml)
+
+## Public checks
+
+The public application serves the trained model bundle **cac424340aae** through a Cloudflare Worker on ChatGPT Sites. The [readiness endpoint](https://newslens-ishanx22.sunlitorangutan16384.chatgpt.site/health/ready) identifies the bundle. The Pages mirror scores locally. Render was not provisioned. The Docker image runs the full FastAPI implementation independently.
+
+A clean browser session submitted three synthetic leads to the live application and downloaded its CSV. The [release check](../tests/release.cjs) compared the rows against public POST requests and an independently running Python Docker service. All labels and scores matched within 1e-10. The same comparison passed for the Pages demo against Python.
+
+| Synthetic input | Decision | P(fake), rounded |
+|---|---|---:|
+| Municipal budget statement | Real-like | 0.000012 |
+| Urgent sharing appeal | Fake-like | 0.999980 |
+| Two words | Uncertain | 0.874286 |
+
+The diagnostic score for the short input was suppressed as a decision by the quality gate. Individual and batch predictions agreed. Explanation contributions reconstructed each probability. A 21-item batch and a 12,001-character article both returned HTTP 422. Browser tests exercised the comparison view, confusion matrix, mobile layout, dark mode and CSV download. These checks establish functional parity on the probes. They do not estimate hosted accuracy.
+
+
+NewsLens combines a Python training and evaluation CLI, three portable calibrated classifiers, a research-only transformer, a FastAPI service and a responsive dashboard. The browser can also run entirely against static model files. The [architecture](architecture.md) and [deployment guide](deployment.md) cover both modes.
 
 ## Evidence
 
@@ -8,7 +25,7 @@ The local implementation combines a Python training and evaluation CLI, three po
 - [Local benchmark](benchmarks.md) measured 0.075 ms median in-process scoring, 1.531 ms per 20-document batch and 1.663 ms per HTTP prediction. Eight concurrent clients recorded 13.093 ms P95.
 - 33 Python and three Node tests passed. Browser smoke tests covered desktop and mobile viewport sizes, comparison, HTML escaping, the matrix and CSV workflows. Ruff, mypy, Python builds, container builds, readiness and prediction checks passed locally.
 - [Security review](testing.md) found no known issues in the pinned serving dependency audit. The credential scan flagged dataset and model digests and the encoder revision. No credentials were identified. The development-only Pillow advisory remains open.
-- [Repository](https://github.com/Ishanx22/NewsLens) is the intended release destination. Local checks do not establish a successful hosted workflow or public deployment.
+- [GitHub Actions run 53131018510](https://github.com/Ishanx22/NewsLens/actions/runs/53131018510) passed verification and Pages publication. The first run exposed an early readiness probe during Docker startup. CI now retries transient startup errors.
 
 ## Scope limits
 

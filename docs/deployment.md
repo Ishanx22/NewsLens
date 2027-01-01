@@ -1,5 +1,13 @@
 # Deployment
 
+## Public inference
+
+[NewsLens](https://newslens-ishanx22.sunlitorangutan16384.chatgpt.site/) uses ChatGPT Sites on Cloudflare Workers. It serves the same UI and three trained linear classifiers as the Python container. The Worker accepts JSON prediction, explanation and batch requests, with 60 POSTs per minute per peer per isolate. Access is public. The request handler keeps no article history. The underlying host may apply its own access controls, logging, traffic and compute limits.
+
+This deployment uses the existing hosting connection. No paid service was provisioned. Each isolate has a 128 MB memory limit and an ephemeral model cache. Cold starts, quota exhaustion and provider throttling can affect availability. The limiter is best effort across isolates. There is no uptime guarantee. The Python metrics endpoint and Swagger are container features.
+
+To rebuild the public entry point, create a dist directory and run `node edge/build.mjs dist/worker.mjs`, then `node tests/worker.mjs` with the Python environment active. The build checks artifact hashes and embeds static assets plus [the handler](../edge/handler.js) in one module. Deploy the generated module as the server entry point. Publish the worker separately from Pages whenever the shared weights or UI change. Compare the two registries and run the release test after deployment.
+
 ## Container
 
 Run the Docker commands in the [README](../README.md). The image installs the locked serving subset only and runs as UID 10001. It listens on port 8000 and checks /health/ready. Configuration is optional. REQUESTS_PER_MINUTE is a positive integer defaulting to 60 POSTs per direct peer per worker. Uvicorn limits concurrency to 64 and ignores forwarded headers. Behind a proxy, configure a trusted ingress with TLS, timeouts, per-client quotas and body limits. Otherwise the proxy shares a single quota. Restrict metrics access there if aggregate counts are sensitive. The Docker command disables access logs. Do not log request bodies at the ingress.
@@ -10,7 +18,7 @@ To refresh serving pins run `uv export --no-dev --no-emit-project --no-hashes --
 
 The workflow publishes only newslens/static. The default github.io hostname activates local scoring. Append `?mode=local` to the root URL to test that mode on localhost. Predictions stay inside the browser, and there is no public FastAPI endpoint in this mode. Custom domains require changing the host check in app.js.
 
-For an authorized public release, select GitHub Actions as the Pages source in repository settings, set the Actions repository variable PUBLISH_PAGES to true, then push main or dispatch CI. The deploy job waits for verification. Confirm the URL reported by the job with `node tests/browser.cjs URL` after installing the browser test dependency. Set the repository website and add a README link only after the test succeeds.
+The [Pages demo](https://ishanx22.github.io/NewsLens/) deploys from main through GitHub Actions when the PUBLISH_PAGES variable is true and verification passes. It has no server API and requires JavaScript and an initial download of each selected model.
 
 ## Render free web service
 

@@ -1,6 +1,6 @@
 # Architecture
 
-NewsLens has one deployable Python process. The [API](../newslens/api.py) serves static files and validates JSON. Lifespan loads a versioned bundle of three classifiers into shared read-only use. SHA-256 checks detect inconsistent files. The registry and code must come from a trusted release. Each prediction creates its own term counts. Synchronous FastAPI routes run in the thread pool. The event loop handles request limits and IDs.
+The Python distribution runs as one deployable process. The [public deployment](deployment.md) uses an alternative Worker runtime with the same scoring artifacts. The [API](../newslens/api.py) serves static files and validates JSON. Lifespan loads a versioned bundle of three classifiers into shared read-only use. SHA-256 checks detect inconsistent files. The registry and code must come from a trusted release. Each prediction creates its own term counts. Synchronous FastAPI routes run in the thread pool. The event loop handles request limits and IDs.
 
 [Feature extraction](../newslens/features.py) and [inference](../newslens/inference.py) use sparse dictionaries. Logistic and SVM coefficients are linear. For multinomial Bayes we subtract class log probabilities and priors. The calibration slope and offset fold into each model's weights and intercept. This removes the need to load training libraries or pickles at startup.
 

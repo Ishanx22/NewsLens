@@ -1,5 +1,7 @@
 # NewsLens · Explainable News Credibility Analysis
 
+**[Launch NewsLens](https://newslens-ishanx22.sunlitorangutan16384.chatgpt.site/)** · [On-device demo](https://ishanx22.github.io/NewsLens/) · [Live model registry](https://newslens-ishanx22.sunlitorangutan16384.chatgpt.site/api/v1/models) · [Release report](docs/release.md)
+
 [![CI](https://github.com/Ishanx22/NewsLens/actions/workflows/ci.yml/badge.svg)](https://github.com/Ishanx22/NewsLens/actions/workflows/ci.yml)
 [Walkthrough](docs/tour.gif) · [Model card](docs/model-card.md) · [API](docs/api.md) · [Benchmarks](docs/benchmarks.md)
 
@@ -25,6 +27,14 @@ The calibrated linear SVM made 74 errors on 2,400 held-out ISOT leads. A shortcu
 [Protocol and errors](docs/experiments.md) · [Registry](newslens/static/registry.json) · [Per-row probabilities](reports/heldout.csv)
 
 ![Precision-recall and calibration](reports/curves.png)
+
+## Try the public API
+
+The live application runs the calibrated weights in a Cloudflare Worker hosted through ChatGPT Sites. GitHub Pages offers browser-only inference. The Python container includes the full FastAPI contract, Swagger and monitoring. All three use the same serialized linear models. Use synthetic or public text for testing.
+
+```sh
+curl --json '{"text":"The council said on Monday that it would publish a report on the new bus routes after the public meeting next week."}' https://newslens-ishanx22.sunlitorangutan16384.chatgpt.site/api/v1/explain
+```
 
 ## Run locally
 
@@ -56,6 +66,7 @@ flowchart LR
   S --> E[Signed log-odds contributions]
   S --> M[Rolling drift and latency statistics]
   J[Versioned JSON weights] --> S
+  J --> W[Public HTTP inference worker]
   J --> P[Browser scorer on GitHub Pages]
 ```
 
@@ -92,4 +103,4 @@ For a CPU-only linear experiment use `uv run newslens train --linear-only` witho
 
 [Architecture](docs/architecture.md) · [Datasets](docs/datasets.md) · [Experiments](docs/experiments.md) · [Deployment](docs/deployment.md) · [Testing and security](docs/testing.md) · [Interview guide](docs/interview.md)
 
-[Local verification report and resume bullets](docs/release.md)
+[Release verification and resume bullets](docs/release.md)

@@ -43,6 +43,7 @@ async function local(text, model) {
       : null;
   return {
     model,
+    words: words.length,
     p_fake: p,
     label: reason ? "uncertain" : p >= m.threshold ? "fake" : "real",
     reason,
